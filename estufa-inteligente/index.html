@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estufa Inteligente — Central de Automação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <div class="moldura">
+    <header class="topo">
+      <div class="marca">
+        <div class="marca-glifo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <path d="M16 3c5 4 8 8 8 13a8 8 0 0 1-16 0c0-5 3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M16 11v15M16 17l4-3M16 20l-4-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="marca-texto">
+          <h1>Estufa Inteligente</h1>
+          <p>Central de automação de cultivo</p>
+        </div>
+      </div>
+      <div class="topo-acoes">
+        <span class="selo-modo" id="selo-modo">—</span>
+        <button class="botao-fantasma" id="btn-simular">Pausar</button>
+        <button class="botao-fantasma" id="btn-padroes">Padrões de projeto</button>
+      </div>
+    </header>
+
+    <section class="hud" id="hud" aria-label="Leituras do ambiente"></section>
+
+    <div class="corpo">
+      <aside class="lateral">
+        <div class="bloco">
+          <h2 class="bloco-titulo">Ações rápidas</h2>
+          <p class="bloco-nota">Rotinas completas em um clique.</p>
+          <div class="lista-botoes">
+            <button class="botao-acao" id="btn-dia">
+              <span>Ciclo dia</span><small>Luz e clima diurnos</small>
+            </button>
+            <button class="botao-acao" id="btn-noite">
+              <span>Ciclo noite</span><small>Repouso aquecido</small>
+            </button>
+            <button class="botao-acao alerta" id="btn-emergencia">
+              <span>Emergência de calor</span><small>Resfriamento forçado</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h2 class="bloco-titulo">Modo de cultivo</h2>
+          <p class="bloco-nota">Define as faixas ideais e ajusta os atuadores.</p>
+          <div class="seletor-modos" id="seletor-modos"></div>
+        </div>
+      </aside>
+
+      <main class="conteudo">
+        <div class="barra-zonas">
+          <div class="abas" id="abas-zonas"></div>
+          <button class="botao-fantasma" id="btn-duplicar">＋ Duplicar zona</button>
+        </div>
+        <div class="grade-dispositivos" id="grade-dispositivos"></div>
+      </main>
+    </div>
+
+    <section class="rodape">
+      <div class="painel-historico">
+        <div class="painel-cabecalho">
+          <h2 class="bloco-titulo">Histórico de comandos</h2>
+          <div class="controle-comandos">
+            <button class="botao-fantasma" id="btn-desfazer">↶ Desfazer</button>
+            <button class="botao-fantasma" id="btn-refazer">↷ Refazer</button>
+          </div>
+        </div>
+        <ul class="historico" id="historico"></ul>
+      </div>
+      <div class="painel-console">
+        <div class="painel-cabecalho">
+          <h2 class="bloco-titulo">Console do sistema</h2>
+          <span class="ponto-vivo">log injetado</span>
+        </div>
+        <div class="console" id="console-log"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cortina" id="cortina" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-topo">
+        <h2 id="modal-titulo">Onde cada padrão está</h2>
+        <button class="botao-fantasma" id="btn-fechar-modal">Fechar</button>
+      </div>
+      <div class="modal-corpo">
+        <article class="cartao-padrao">
+          <h3>Singleton</h3>
+          <code>js/singleton-central.js</code>
+          <p><b>CentralEstufa.obterInstancia()</b> garante uma única central coordenando todas as zonas, a estratégia ativa e a simulação.</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Factory</h3>
+          <code>js/factory-dispositivos.js</code>
+          <p><b>FabricaDispositivos.criar(tipo)</b> instancia o atuador certo (iluminação, aquecimento, umidificação, irrigação, ventilação) sem expor as classes concretas.</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Prototype</h3>
+          <code>js/prototype-zonas.js</code>
+          <p><b>Zona.clonar()</b> faz cópia profunda de uma zona inteira, incluindo seus dispositivos decorados. É o botão "Duplicar zona".</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Command</h3>
+          <code>js/command-acoes.js</code>
+          <p>Cada ação vira um objeto (<b>ComandoLigar</b>, <b>ComandoDefinirIntensidade</b>, <b>ComandoTrocarModo</b>). O <b>GerenciadorComandos</b> mantém desfazer/refazer e histórico, e <b>MacroComando</b> agrupa rotinas.</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Decorator</h3>
+          <code>js/decorator-recursos.js</code>
+          <p><b>DispositivoDecorator</b> envolve um dispositivo e adiciona recursos sem alterar a classe: <b>RegistroAtividade</b>, <b>MonitorEnergia</b> e <b>LimitadorSeguranca</b>, empilháveis em cadeia.</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Strategy</h3>
+          <code>js/strategy-modos.js</code>
+          <p><b>EstrategiaClima</b> define o contrato e <b>ModoGerminacao / Crescimento / Floracao / Economia</b> trocam o comportamento (faixas ideais e setup) em tempo de execução.</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Facade</h3>
+          <code>js/facade-estufa.js</code>
+          <p><b>EstufaFacade</b> expõe rotinas simples (<b>cicloDia</b>, <b>cicloNoite</b>, <b>emergenciaCalor</b>) que orquestram comandos e dispositivos por trás de uma única chamada.</p>
+        </article>
+        <article class="cartao-padrao">
+          <h3>Dependency Injection</h3>
+          <code>js/di-container.js</code>
+          <p><b>ContainerDI</b> registra e resolve <b>Logger</b>, <b>Notificador</b> e <b>RepositorioDispositivos</b>, injetados via construtor na central, no gerenciador e na fachada.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/nucleo.js"></script>
+  <script src="js/di-container.js"></script>
+  <script src="js/factory-dispositivos.js"></script>
+  <script src="js/decorator-recursos.js"></script>
+  <script src="js/prototype-zonas.js"></script>
+  <script src="js/command-acoes.js"></script>
+  <script src="js/strategy-modos.js"></script>
+  <script src="js/singleton-central.js"></script>
+  <script src="js/facade-estufa.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
